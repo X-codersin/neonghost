@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
+import { useNeonghostAudio } from "../audio/audio-provider";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowDownLeft, ArrowLeft, ArrowRight, BatteryFull, Check, ChevronLeft, CircleHelp, ContactRound, Eye, MessageSquareText, Phone, PhoneOff, RotateCcw, Share2, Signal, X } from "lucide-react";
 
@@ -123,6 +124,7 @@ const endings: Record<EndingId, { title: string; label: string; message: string;
 };
 
 export default function UnknownCallsExperience() {
+  const { playEffect } = useNeonghostAudio();
   const [callerIndex, setCallerIndex] = useState(0);
   const [stage, setStage] = useState<Stage>("incoming");
   const [answered, setAnswered] = useState(false);
@@ -192,6 +194,7 @@ export default function UnknownCallsExperience() {
 
   function answerCall() {
     guarded(() => {
+      playEffect("phone");
       setAnswered(true);
       setTranscript([{ speaker: "caller", text: caller.opening }]);
       setTurn(0);
@@ -242,6 +245,7 @@ export default function UnknownCallsExperience() {
 
   function inspectMessage() {
     guarded(() => {
+      playEffect("static");
       setClues((current) => current.includes(caller.id) ? current : [...current, caller.id]);
       setClueFound(true);
       recordArchiveClue("unknown-calls", `message-${caller.id}`, `${caller.clueName} / ${caller.clueText}`, caller.id === "missing" ? "ARCHIVE / 00" : undefined);

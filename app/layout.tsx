@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SiteFooter from "./site-footer";
+import { AudioProvider } from "./audio/audio-provider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://neonghost.life"),
@@ -26,5 +27,5 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return <html lang="en"><body>{children}<SiteFooter /></body></html>;
+  return <html lang="en"><body><AudioProvider>{children}<SiteFooter /></AudioProvider></body></html>;
 }

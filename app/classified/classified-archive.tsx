@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, FileText, KeyRound, LockKeyhole, RotateCcw, Share2, ShieldAlert, Terminal, X } from "lucide-react";
 import { ARCHIVE_EVENT, markArchiveEntered, readArchiveState, type ArchiveClue, type ArchiveState } from "../archive/evidence";
+import { useNeonghostAudio } from "../audio/audio-provider";
 
 type DocumentId = "incident-01" | "subject-02" | "location-14" | "transcript-00" | "clock-0317" | "master-00" | "operator-00";
 type ArchiveDocument = { id: DocumentId; name: string; kind: string; seal: string; title: string; body: string[]; source?: string; hidden?: boolean };
@@ -33,6 +34,7 @@ function sourcesOf(clues: ArchiveClue[]) { return new Set(clues.map((clue) => cl
 function normalize(value: string) { return value.toUpperCase().replace(/[^A-Z0-9]/g, ""); }
 
 export default function ClassifiedArchive() {
+  const { playEffect } = useNeonghostAudio();
   const [archive, setArchive] = useState<ArchiveState>({ clues: [], codes: [], entered: false });
   const [code, setCode] = useState("");
   const [entryMessage, setEntryMessage] = useState("");
@@ -94,6 +96,7 @@ export default function ClassifiedArchive() {
     const candidate = normalize(code);
     if (!candidate) { setEntryMessage("A CODE IS REQUIRED."); return; }
     if (archive.codes.includes(candidate)) {
+      playEffect("unlock");
       markArchiveEntered();
       setArchive(readArchiveState());
       setEntryMessage("ACCESS ACCEPTED. THE INDEX IS INCOMPLETE.");
@@ -121,7 +124,7 @@ export default function ClassifiedArchive() {
       else setCommandMessage("UNKNOWN COMMAND. [THE INPUT BUFFER RETAINS ONE WORD: CAMERA]");
     } else if (key.startsWith("READ")) {
       const requested = documents.find((doc) => key.includes(normalize(doc.name)) || key.includes(normalize(doc.id)));
-      if (requested && isUnlocked(requested)) { setSelected(requested.id); setCommandMessage(`${requested.name} / OPEN`); }
+      if (requested && isUnlocked(requested)) { playEffect("terminal"); setSelected(requested.id); setCommandMessage(`${requested.name} / OPEN`); }
       else setCommandMessage("FILE NOT FOUND OR SEALED.");
     } else setCommandMessage("COMMAND NOT RECOGNIZED. TYPE HELP.");
     setCommand("");

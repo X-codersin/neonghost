@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
+import { useNeonghostAudio } from "../audio/audio-provider";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowLeft, ArrowRight, DoorOpen, Eye, Headphones, KeyRound, MessageSquareText, RotateCcw, Share2, X } from "lucide-react";
 
@@ -50,6 +51,7 @@ const clueLabels: Record<ClueId, string> = {
 };
 
 export default function LastVisitorExperience() {
+  const { playEffect } = useNeonghostAudio();
   const [stage, setStage] = useState<Stage>("arrival");
   const [status, setStatus] = useState("Someone is outside.");
   const [bellRung, setBellRung] = useState(false);
@@ -115,6 +117,7 @@ export default function LastVisitorExperience() {
 
   function ringDoorbell() {
     guardedAction(() => {
+      playEffect("knock");
       setBellRung(true);
       setStatus("The bell rings. A voice from the hall whispers: stay outside.");
     });

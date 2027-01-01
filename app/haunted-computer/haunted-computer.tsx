@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
+import { useNeonghostAudio } from "../audio/audio-provider";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -43,6 +44,7 @@ const windowTitles: Record<FileId, string> = {
 };
 
 export default function HauntedComputer() {
+  const { playEffect } = useNeonghostAudio();
   const [session, setSession] = useState(0);
   const [activeFile, setActiveFile] = useState<FileId | null>(null);
   const [visited, setVisited] = useState<Set<FileId>>(() => new Set());
@@ -119,6 +121,7 @@ export default function HauntedComputer() {
   }
 
   function openFile(id: FileId) {
+    if (id === "visitor-log" || id === "room-video" || id === "secret") playEffect("terminal");
     setActiveFile(id);
     setAccessMessage("");
     setShareMessage("");
@@ -139,6 +142,7 @@ export default function HauntedComputer() {
   }
 
   function runWarning() {
+    playEffect("warning");
     setWarningAcknowledged(true);
     pulseGlitch();
     setNotification("Execution blocked. There is no window behind you.");

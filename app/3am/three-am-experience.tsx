@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
+import { useNeonghostAudio } from "../audio/audio-provider";
 import Image from "next/image";
 import { recordArchiveClue } from "../archive/evidence";
 import { ArrowLeft, ArrowRight, Eye, Moon, RotateCcw, Share2, X } from "lucide-react";
@@ -26,6 +27,7 @@ const visitorPool: RoomObject[] = ["window", "door", "mirror"];
 const stageNames = ["AWAKE", "THE ROOM", "THE FIRST SOUND", "SOMETHING MOVED", "THE VISITOR", "3:00 AM"];
 
 export default function ThreeAmExperience() {
+  const { playEffect } = useNeonghostAudio();
   const [stage, setStage] = useState<Stage>(0);
   const [sequence, setSequence] = useState(0);
   const [anomaly, setAnomaly] = useState<RoomObject>("book");
@@ -106,6 +108,8 @@ export default function ThreeAmExperience() {
   }
 
   function inspectObject(id: RoomObject) {
+    if (id === "clock") playEffect("terminal");
+    else if (id === "underbed" || id === "door") playEffect("footstep");
     if (stage === 1) {
       setExamined((current) => new Set(current).add(id));
       const object = roomObjects.find((item) => item.id === id);

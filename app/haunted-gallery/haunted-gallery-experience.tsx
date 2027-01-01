@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
+import { useNeonghostAudio } from "../audio/audio-provider";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, Eye, Focus, Image as ImageIcon, LockKeyhole, RotateCcw, Share2, X } from "lucide-react";
 
@@ -78,6 +79,7 @@ const endings: Record<EndingId, { title: string; label: string; message: string;
 };
 
 export default function HauntedGalleryExperience() {
+  const { playEffect } = useNeonghostAudio();
   const [found, setFound] = useState<PhotoId[]>([]);
   const [archiveMarks, setArchiveMarks] = useState<string[]>([]);
   const [opens, setOpens] = useState<Partial<Record<PhotoId, number>>>({});
@@ -168,6 +170,7 @@ export default function HauntedGalleryExperience() {
   function inspectPhoto() {
     if (!activePhoto) return;
     guarded(() => {
+      playEffect("shutter");
       const isFirstDiscovery = !found.includes(activePhoto.id);
       setFound((current) => current.includes(activePhoto.id) ? current : [...current, activePhoto.id]);
       if (activePhoto.archiveMark) setArchiveMarks((current) => current.includes(activePhoto.id) ? current : [...current, activePhoto.id]);

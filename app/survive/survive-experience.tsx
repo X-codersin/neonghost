@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
+import { useNeonghostAudio } from "../audio/audio-provider";
 import { ArrowLeft, ArrowRight, RotateCcw, Share2 } from "lucide-react";
 
 type Choice = { label: string; next: string };
@@ -59,6 +60,7 @@ const scenarios: Scenario[] = [
 ];
 
 export default function SurviveExperience() {
+  const { playEffect } = useNeonghostAudio();
   const searchParams = useSearchParams();
   const [scenarioSelection, setScenarioSelection] = useState<string | null | undefined>(undefined);
   const requestedScenario = searchParams.get("scenario");
@@ -69,6 +71,7 @@ export default function SurviveExperience() {
   const node = scenario?.nodes[nodeId];
   const chooseScenario = (id: string) => { setScenarioSelection(id); setNodeId("start"); setShareNote(""); };
   const choosePath = (choice: Choice) => {
+    playEffect("choice");
     const next = scenario?.nodes[choice.next];
     if (scenario && next?.survived !== undefined) {
       recordArchiveClue("survive", `${scenario.id}-${choice.next}`, `${scenario.title} / ${next.survived ? "ESCAPE" : "LOST"}`);

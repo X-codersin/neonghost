@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
+import { useNeonghostAudio } from "../audio/audio-provider";
 import { ArrowLeft, ArrowRight, Eye, RotateCcw, Share2 } from "lucide-react";
 
 type AnomalyKind = "mirror-figure" | "visitor-shadow" | "doorway-shadow" | "moved-object" | "distorted-reflection";
@@ -152,6 +153,7 @@ function RoomScene({ encounter, phase }: { encounter: Encounter | null; phase: P
 }
 
 export default function RandomEncounter() {
+  const { playEffect } = useNeonghostAudio();
   const [round, setRound] = useState(0);
   const [encounter, setEncounter] = useState<Encounter | null>(null);
   const [phase, setPhase] = useState<Phase>("waiting");
@@ -220,6 +222,7 @@ export default function RandomEncounter() {
     const sceneY = y * 700;
     const distance = ((sceneX - encounter.x) / encounter.radiusX) ** 2 + ((sceneY - encounter.y) / encounter.radiusY) ** 2;
     if (distance <= 1) {
+      playEffect("reveal");
       setSeconds(Math.max(1, Math.round((Date.now() - appearedAt.current) / 1000)));
       setPhase("complete");
       setMessage("YOU FOUND IT.");
@@ -231,7 +234,7 @@ export default function RandomEncounter() {
     setMiss({ x, y, serial: Date.now() });
     if (missTimer.current !== null) window.clearTimeout(missTimer.current);
     missTimer.current = window.setTimeout(() => setMiss(null), 720);
-  }, [encounter, phase]);
+  }, [encounter, phase, playEffect]);
 
   function inspectScene(event: MouseEvent<HTMLButtonElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
