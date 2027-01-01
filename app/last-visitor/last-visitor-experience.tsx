@@ -180,7 +180,7 @@ export default function LastVisitorExperience() {
         await navigator.clipboard.writeText(`${text} ${url}`);
         setShareNote("CHALLENGE LINK COPIED.");
       } catch {
-        setShareNote(`SHARE THIS LINK: neonghost.life/last-visitor`);
+        setShareNote(`SHARE THIS LINK: www.neonghost.life/last-visitor`);
       }
     }
   }
@@ -224,7 +224,7 @@ export default function LastVisitorExperience() {
     context.fillText("WOULD YOU LET THEM IN?", 100, 1425);
     context.fillStyle = "#ededed";
     context.font = "28px monospace";
-    context.fillText("neonghost.life/last-visitor", 100, 1730);
+    context.fillText("www.neonghost.life/last-visitor", 100, 1730);
     context.fillStyle = "#a4a79d";
     context.font = "28px monospace";
     context.fillText("@neonghostt", 820, 1790);

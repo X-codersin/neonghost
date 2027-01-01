@@ -163,7 +163,7 @@ export default function ThreeAmExperience() {
       else { await navigator.clipboard.writeText(`${shareText} ${url}`); setToast("CHALLENGE COPIED"); }
     } catch {
       try { await navigator.clipboard.writeText(`${shareText} ${url}`); setToast("CHALLENGE COPIED"); }
-      catch { setToast("SHARE LINK: neonghost.life/3am"); }
+      catch { setToast("SHARE LINK: www.neonghost.life/3am"); }
     }
   }, [resultTitle]);
 
@@ -200,7 +200,7 @@ export default function ThreeAmExperience() {
     context.fillText("Would you make it to 3 AM?", 100, 1160);
     context.fillStyle = "#ededed";
     context.font = "30px monospace";
-    context.fillText("neonghost.life/3am", 100, 1730);
+    context.fillText("www.neonghost.life/3am", 100, 1730);
     context.fillStyle = "#87897e";
     context.font = "26px monospace";
     context.fillText("@neonghostt", 820, 1790);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const siteUrl = "https://neonghost.life";
+const siteUrl = "https://www.neonghost.life";
 const socialImage = {
   url: "/opengraph-image",
   width: 1200,

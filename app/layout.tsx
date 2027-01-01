@@ -4,7 +4,7 @@ import SiteFooter from "./site-footer";
 import { AudioProvider } from "./audio/audio-provider";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://neonghost.life"),
+  metadataBase: new URL("https://www.neonghost.life"),
   title: { default: "NEONGHOST | Interactive Psychological Horror", template: "%s | NEONGHOST" },
   description: "Interactive psychological horror. Don't just watch the horror. Experience it.",
   alternates: { canonical: "/" },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "NEONGHOST | Interactive Psychological Horror",
     description: "Don't just watch the horror. Experience it.",
-    url: "https://neonghost.life/",
+    url: "https://www.neonghost.life/",
     siteName: "NEONGHOST",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NEONGHOST - Interactive Psychological Horror" }],

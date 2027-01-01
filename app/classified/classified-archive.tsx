@@ -140,7 +140,7 @@ export default function ClassifiedArchive() {
       else { await navigator.clipboard.writeText(`${text} ${url}`); setShareMessage("ARCHIVE LINK COPIED."); }
     } catch {
       try { await navigator.clipboard.writeText(`${text} ${url}`); setShareMessage("ARCHIVE LINK COPIED."); }
-      catch { setShareMessage("SHARE THIS LINK: neonghost.life/classified"); }
+      catch { setShareMessage("SHARE THIS LINK: www.neonghost.life/classified"); }
     } finally { sharing.current = false; }
   }
 
@@ -157,7 +157,7 @@ export default function ClassifiedArchive() {
     context.fillStyle = "#b8ff36"; context.font = "30px monospace"; context.letterSpacing = "6px"; context.fillText("NEONGHOST / RESTRICTED", 100, 160);
     context.fillStyle = "#ededed"; context.font = "bold 95px Arial Narrow, Arial, sans-serif"; context.fillText(masterUnlocked ? "ONE ROOM." : "EVIDENCE", 100, 610); context.fillText(masterUnlocked ? "SEVEN VIEWS." : "RECOVERED.", 100, 720);
     context.fillStyle = secretUnlocked ? "#d72638" : "#b8ff36"; context.font = "bold 48px Arial, sans-serif"; context.fillText(secretUnlocked ? "OPERATOR_00 / OPEN" : `${sources.size} / 7 SOURCES`, 100, 1020);
-    context.fillStyle = "#ededed"; context.font = "30px monospace"; context.fillText(`${clueCount} FRAGMENTS / ${codeCount} CODES`, 100, 1300); context.fillText("neonghost.life/classified", 100, 1730);
+    context.fillStyle = "#ededed"; context.font = "30px monospace"; context.fillText(`${clueCount} FRAGMENTS / ${codeCount} CODES`, 100, 1300); context.fillText("www.neonghost.life/classified", 100, 1730);
     context.fillStyle = "#a4a79d"; context.fillText("@neonghostt", 810, 1800);
     setStoryImage(canvas.toDataURL("image/png")); setStoryOpen(true);
   }

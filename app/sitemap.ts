@@ -19,5 +19,5 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({ url: `https://neonghost.life${route}` }));
+  return routes.map((route) => ({ url: `https://www.neonghost.life${route}` }));
 }

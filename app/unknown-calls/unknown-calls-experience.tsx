@@ -308,7 +308,7 @@ export default function UnknownCallsExperience() {
         await navigator.clipboard.writeText(`${text} ${url}`);
         setShareNote("CHALLENGE LINK COPIED.");
       } catch {
-        setShareNote("SHARE THIS LINK: neonghost.life/unknown-calls");
+        setShareNote("SHARE THIS LINK: www.neonghost.life/unknown-calls");
       }
     } finally {
       sharing.current = false;
@@ -354,7 +354,7 @@ export default function UnknownCallsExperience() {
     context.fillText("WOULD YOU PICK UP?", 100, 1430);
     context.fillStyle = "#ededed";
     context.font = "28px monospace";
-    context.fillText("neonghost.life/unknown-calls", 100, 1730);
+    context.fillText("www.neonghost.life/unknown-calls", 100, 1730);
     context.fillStyle = "#a4a79d";
     context.font = "28px monospace";
     context.fillText("@neonghostt", 820, 1790);

@@ -229,7 +229,7 @@ export default function HauntedGalleryExperience() {
         await navigator.clipboard.writeText(`${text} ${url}`);
         setShareNote("GALLERY LINK COPIED.");
       } catch {
-        setShareNote("SHARE THIS LINK: neonghost.life/haunted-gallery");
+        setShareNote("SHARE THIS LINK: www.neonghost.life/haunted-gallery");
       }
     } finally {
       sharing.current = false;
@@ -272,7 +272,7 @@ export default function HauntedGalleryExperience() {
     context.fillText(`${found.length} PRINTS / ${archiveMarks.length} MARKS`, 100, 1320);
     context.fillStyle = "#ededed";
     context.font = "28px monospace";
-    context.fillText("neonghost.life/haunted-gallery", 100, 1730);
+    context.fillText("www.neonghost.life/haunted-gallery", 100, 1730);
     context.fillStyle = "#a4a79d";
     context.font = "28px monospace";
     context.fillText("@neonghostt", 820, 1790);
