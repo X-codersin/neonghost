@@ -6,6 +6,8 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent }
 import { ArrowLeft, ArrowRight, Check, ChevronRight, FileText, KeyRound, LockKeyhole, RotateCcw, Share2, ShieldAlert, Terminal, X } from "lucide-react";
 import { ARCHIVE_EVENT, markArchiveEntered, readArchiveState, type ArchiveClue, type ArchiveState } from "../archive/evidence";
 import { useNeonghostAudio } from "../audio/audio-provider";
+import AdSlot from "../ads/ad-slot";
+import { AD_SLOTS } from "../ads/config";
 
 type DocumentId = "incident-01" | "subject-02" | "location-14" | "transcript-00" | "clock-0317" | "master-00" | "operator-00";
 type ArchiveDocument = { id: DocumentId; name: string; kind: string; seal: string; title: string; body: string[]; source?: string; hidden?: boolean };
@@ -221,6 +223,7 @@ export default function ClassifiedArchive() {
       {shareMessage && <p className="ca-share-feedback" role="status" aria-live="polite">{shareMessage}</p>}
     </section>
     <footer className="ca-footer"><span>CLASSIFIED / LOCAL RECORDS ONLY</span><Link href="/">EXIT ARCHIVE <ArrowLeft size={13} /></Link></footer>
+    {archive.entered && !storyOpen && <AdSlot slotId={AD_SLOTS.classifiedAfterArchive} />}
     {storyOpen && <div className="ca-story-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setStoryOpen(false); }}><section className="ca-story-dialog" role="dialog" aria-modal="true" aria-labelledby="ca-story-title"><button ref={storyCloseRef} className="ca-story-close" onClick={() => setStoryOpen(false)} aria-label="Close Story card"><X size={18} /></button><h2 id="ca-story-title">RECOVERED RECORD.</h2><p>Your archive progress. No personal information is included.</p>{storyImage && <Image src={storyImage} alt="NEONGHOST Classified archive progress Story card, 1080 by 1920" width={360} height={640} unoptimized className="ca-story-image" />}<div><button onClick={downloadStory}>DOWNLOAD</button><button onClick={() => { void shareStory(); }}>SHARE IMAGE</button></div><span>@neonghostt</span></section></div>}
   </main>;
 }

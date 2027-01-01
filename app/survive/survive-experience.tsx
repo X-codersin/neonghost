@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
 import { useNeonghostAudio } from "../audio/audio-provider";
+import AdSlot from "../ads/ad-slot";
+import { AD_SLOTS } from "../ads/config";
 import { ArrowLeft, ArrowRight, RotateCcw, Share2 } from "lucide-react";
 
 type Choice = { label: string; next: string };
@@ -108,6 +110,7 @@ export default function SurviveExperience() {
         {node?.survived !== undefined ? <><div className={`outcome-tag ${node.survived ? "safe" : "lost"}`}>{node.survived ? "YOU SURVIVED" : "YOU DID NOT SURVIVE"}</div><h1 className="outcome-title">{node.survived ? "OUT." : "IT FOLLOWED."}</h1><p className="outcome-message">{node.ending}</p><div className="outcome-actions"><button className="survive-primary" onClick={restart}><RotateCcw size={16}/> PLAY AGAIN</button><button className="survive-secondary" onClick={() => setScenarioSelection(null)}>OTHER SITUATIONS</button><button className="share-challenge" onClick={share}><Share2 size={16}/> CHALLENGE A FRIEND</button></div>{shareNote && <span className="share-note" role="status">{shareNote}</span>}</> : <><div className="scene-index">{nodeId === "start" ? "01 / 02" : "02 / 02"} <span>/</span> MAKE A CHOICE</div><p className="scene-message">{node?.text}</p><div className="scene-choices">{node?.choices?.map((choice, index) => <button key={choice.next} onClick={() => choosePath(choice)}><span>0{index + 1}</span>{choice.label}<ArrowRight size={15}/></button>)}</div></>}
       </div>
     </section>}
+    {node?.survived !== undefined && <AdSlot slotId={AD_SLOTS.surviveEnding} />}
     <footer className="survive-bottom"><span>NEONGHOST.LIFE</span><span>IF YOU HEAR IT AGAIN, LEAVE.</span></footer>
   </main>;
 }

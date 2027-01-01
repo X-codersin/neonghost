@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
 import { useNeonghostAudio } from "../audio/audio-provider";
+import AdSlot from "../ads/ad-slot";
+import { AD_SLOTS } from "../ads/config";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowDownLeft, ArrowLeft, ArrowRight, BatteryFull, Check, ChevronLeft, CircleHelp, ContactRound, Eye, MessageSquareText, Phone, PhoneOff, RotateCcw, Share2, Signal, X } from "lucide-react";
 
@@ -464,6 +466,7 @@ export default function UnknownCallsExperience() {
 
     <footer className="uc-footer"><span>NO AUDIO / NO NETWORK</span><Link href="/" aria-label="Exit Unknown Calls and return home">EXIT <ChevronLeft size={13} /></Link></footer>
 
+    {endingId && !storyOpen && <AdSlot slotId={AD_SLOTS.callsEnding} />}
     {storyOpen && result && <div className="uc-story-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setStoryOpen(false); }}>
       <section ref={dialogRef} className="uc-story-dialog" role="dialog" aria-modal="true" aria-labelledby="uc-story-title">
         <button ref={closeButtonRef} className="uc-story-close" type="button" onClick={() => setStoryOpen(false)} aria-label="Close Story card"><X size={19} /></button>

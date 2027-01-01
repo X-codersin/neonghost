@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Mous
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
 import { useNeonghostAudio } from "../audio/audio-provider";
+import AdSlot from "../ads/ad-slot";
+import { AD_SLOTS } from "../ads/config";
 import { ArrowLeft, ArrowRight, Eye, RotateCcw, Share2 } from "lucide-react";
 
 type AnomalyKind = "mirror-figure" | "visitor-shadow" | "doorway-shadow" | "moved-object" | "distorted-reflection";
@@ -343,6 +345,7 @@ export default function RandomEncounter() {
       </section>
 
       <div className="encounter-vignette" aria-hidden="true" />
+      {phase === "complete" && <AdSlot slotId={AD_SLOTS.encounterResult} />}
     </main>
   );
 }

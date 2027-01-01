@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
 import { useNeonghostAudio } from "../audio/audio-provider";
+import AdSlot from "../ads/ad-slot";
+import { AD_SLOTS } from "../ads/config";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowLeft, ArrowRight, DoorOpen, Eye, Headphones, KeyRound, MessageSquareText, RotateCcw, Share2, X } from "lucide-react";
 
@@ -338,6 +340,7 @@ export default function LastVisitorExperience() {
         {clues.map((clue) => <span key={clue}>{clueLabels[clue]}</span>)}
       </div>
     </section>
+    {endingId && !storyOpen && <AdSlot slotId={AD_SLOTS.visitorEnding} />}
 
     <footer className="lv-footer"><span>KEEP THE CHAIN ON.</span><span>FICTIONAL EXPERIENCE / NO DEVICE ACCESS</span><Link href="/" aria-label="Leave the experience and return home">LEAVE <ArrowLeft size={13} /></Link></footer>
 

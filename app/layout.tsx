@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: { default: "NEONGHOST | Interactive Psychological Horror", template: "%s | NEONGHOST" },
   description: "Interactive psychological horror. Don't just watch the horror. Experience it.",
   alternates: { canonical: "/" },
+  other: { "google-adsense-account": "ca-pub-9180444071280848" },
   robots: { index: true, follow: true },
   openGraph: {
     title: "NEONGHOST | Interactive Psychological Horror",

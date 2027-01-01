@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useNeonghostAudio } from "./audio/audio-provider";
+import AdSlot from "./ads/ad-slot";
+import { AD_SLOTS } from "./ads/config";
 
 const openingLines = [
   "YOU WERE NOT SUPPOSED TO FIND THIS PLACE.",
@@ -241,6 +243,7 @@ export default function HomeExperience() {
         </ol>
         <p className="ng-index-footnote">THE RECORDS DO NOT AGREE ON WHO LEFT FIRST.</p>
       </section>
+      <AdSlot slotId={AD_SLOTS.homeAfterIndex} />
     </main>
   );
 }

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
 import { useNeonghostAudio } from "../audio/audio-provider";
+import AdSlot from "../ads/ad-slot";
+import { AD_SLOTS } from "../ads/config";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -355,6 +357,7 @@ export default function HauntedComputer() {
           </div>}
         </div>
       </div>
+      {secretUnlocked && !activeFile && <AdSlot slotId={AD_SLOTS.computerEnding} />}
     </main>
   );
 }

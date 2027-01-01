@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { useNeonghostAudio } from "../audio/audio-provider";
+import AdSlot from "../ads/ad-slot";
+import { AD_SLOTS } from "../ads/config";
 import Image from "next/image";
 import { recordArchiveClue } from "../archive/evidence";
 import { ArrowLeft, ArrowRight, Eye, Moon, RotateCcw, Share2, X } from "lucide-react";
@@ -294,6 +296,7 @@ export default function ThreeAmExperience() {
       <footer className="threeam-footer"><span>TOUCH THE ROOM TO INSPECT IT</span><span>NO SOUND / NO CAMERA</span><button onClick={() => { setStage(0); setEnding(null); setNight((value) => value + 1); }} aria-label="Return to the beginning">EXIT EXPERIENCE</button></footer>
     </>}
     {toast && <div className="threeam-toast" role="status" onAnimationEnd={() => setToast("")}>{toast}</div>}
+    {ending && !storyOpen && <AdSlot slotId={AD_SLOTS.threeAmEnding} />}
     {storyOpen && <div className="story-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setStoryOpen(false); }}><section ref={storyDialogRef} className="story-dialog" role="dialog" aria-modal="true" aria-label="Instagram Story result card"><button ref={storyCloseRef} className="story-close" onClick={() => setStoryOpen(false)} aria-label="Close story card"><X size={18}/></button><h2>TAKE IT WITH YOU.</h2><p>Share your 3 AM result.</p>{storyImage && <Image src={storyImage} alt={`NEONGHOST 3 AM Instagram Story card: ${resultTitle}`} width={360} height={640} unoptimized className="story-preview"/>}<div className="story-actions"><button onClick={downloadStoryCard}>DOWNLOAD STORY</button><button onClick={shareStoryCard}>SHARE IMAGE</button></div><span className="story-handle">@neonghostt</span></section></div>}
   </main>;
 }

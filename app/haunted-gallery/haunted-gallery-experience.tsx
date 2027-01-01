@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { recordArchiveClue } from "../archive/evidence";
 import { useNeonghostAudio } from "../audio/audio-provider";
+import AdSlot from "../ads/ad-slot";
+import { AD_SLOTS } from "../ads/config";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, Eye, Focus, Image as ImageIcon, LockKeyhole, RotateCcw, Share2, X } from "lucide-react";
 
@@ -359,6 +361,7 @@ export default function HauntedGalleryExperience() {
       {shareNote && <span className="hg-share-note" role="status">{shareNote}</span>}
     </section></div>}
 
+    {revelation && !storyOpen && <AdSlot slotId={AD_SLOTS.galleryEnding} />}
     {storyOpen && currentEnding && <div className="hg-story-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setStoryOpen(false); }}>
       <section className="hg-story-dialog" role="dialog" aria-modal="true" aria-labelledby="hg-story-title">
         <button ref={closeButtonRef} className="hg-story-close" type="button" onClick={() => setStoryOpen(false)} aria-label="Close Story card"><X size={19} /></button>
